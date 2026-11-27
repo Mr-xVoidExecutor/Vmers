@@ -19,6 +19,37 @@
             android:textStyle="bold"
             android:layout_marginBottom="24dp" />
 
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Cloud VM Connection"
+            android:textColor="@color/accent"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/et_cloud_url"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Cloud Server URL (https://...)"
+            android:inputType="textUri"
+            android:singleLine="true"
+            android:textColor="@color/text_white"
+            android:textColorHint="@color/text_muted"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/et_cloud_token"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Access Token"
+            android:inputType="textPassword"
+            android:singleLine="true"
+            android:textColor="@color/text_white"
+            android:textColorHint="@color/text_muted"
+            android:layout_marginBottom="24dp" />
+
         <!-- Feature Toggles -->
         <Switch
             android:id="@+id/sw_root"

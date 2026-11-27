@@ -18,6 +18,8 @@ class SettingsActivity : AppCompatActivity() {
     private lateinit var etDpi: EditText
     private lateinit var etModel: EditText
     private lateinit var btnSave: Button
+    private lateinit var etCloudUrl: EditText
+    private lateinit var etCloudToken: EditText
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -30,6 +32,12 @@ class SettingsActivity : AppCompatActivity() {
         etDpi = findViewById(R.id.et_dpi)
         etModel = findViewById(R.id.et_fake_model)
         btnSave = findViewById(R.id.btn_save_settings)
+        etCloudUrl = findViewById(R.id.et_cloud_url)
+        etCloudToken = findViewById(R.id.et_cloud_token)
+
+        val cloudPrefs = getSharedPreferences("vmers_cloud", MODE_PRIVATE)
+        etCloudUrl.setText(cloudPrefs.getString("server_url", ""))
+        etCloudToken.setText(cloudPrefs.getString("access_token", ""))
 
         val vm = VMManager.getInstance()
         if (vm != null) {
@@ -43,6 +51,24 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         btnSave.setOnClickListener {
+            val serverUrl = etCloudUrl.text.toString().trim().trimEnd('/')
+            val accessToken = etCloudToken.text.toString().trim()
+
+            if (serverUrl.isNotEmpty() &&
+                !serverUrl.startsWith("https://", ignoreCase = true)) {
+                Toast.makeText(
+                    this,
+                    "Cloud URL must start with https://",
+                    Toast.LENGTH_LONG
+                ).show()
+                return@setOnClickListener
+            }
+
+            getSharedPreferences("vmers_cloud", MODE_PRIVATE).edit()
+                .putString("server_url", serverUrl)
+                .putString("access_token", accessToken)
+                .apply()
+
             if (vm != null) {
                 val cfg = vm.config
                 cfg.enableRoot = swRoot.isChecked

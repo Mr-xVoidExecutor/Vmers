@@ -15,3 +15,11 @@ local.properties
 rom_tools/work/
 roms/*.img
 roms/*.7z
+
+# Android ROM and build files
+roms/
+**/build/
+**/.gradle/
+local.properties
+*.apk
+*.aab
